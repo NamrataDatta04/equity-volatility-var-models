@@ -1,0 +1,265 @@
+{
+  "distribution": {
+    "NASDAQ Composite": {
+      "n": 5030,
+      "mean_daily": 0.0002187457335319747,
+      "std_daily": 0.015931559578040252,
+      "ann_vol": 0.2529056678454218,
+      "skew": -0.015352105984786082,
+      "excess_kurtosis": 5.426675144628726,
+      "jarque_bera": 6172.17590608493,
+      "jb_p": 0.0,
+      "four_sigma_days_actual": 28,
+      "four_sigma_days_normal": 0.3186126928411858,
+      "quantiles": {
+        "q01": {
+          "empirical": -0.044210562250525796,
+          "normal": -0.036843604020996956
+        },
+        "q05": {
+          "empirical": -0.02660047741722824,
+          "normal": -0.02598633782140101
+        },
+        "q95": {
+          "empirical": 0.023905861346026226,
+          "normal": 0.02642382928846495
+        },
+        "q99": {
+          "empirical": 0.0433872574284074,
+          "normal": 0.03728109548806091
+        }
+      },
+      "ljung_box_sq_p": 0.0
+    },
+    "TSLA": {
+      "n": 2765,
+      "mean_daily": 0.0012391198247545237,
+      "std_daily": 0.036274569139462434,
+      "ann_vol": 0.5758409331542153,
+      "skew": -0.054261976136831744,
+      "excess_kurtosis": 4.355471325512229,
+      "jarque_bera": 2186.873974440359,
+      "jb_p": 0.0,
+      "four_sigma_days_actual": 18,
+      "four_sigma_days_normal": 0.17514196733715284,
+      "quantiles": {
+        "q01": {
+          "empirical": -0.0947641511524283,
+          "normal": -0.0831481469745814
+        },
+        "q05": {
+          "empirical": -0.053975258082789246,
+          "normal": -0.058427236790392224
+        },
+        "q95": {
+          "empirical": 0.05757317896993989,
+          "normal": 0.060905476439901254
+        },
+        "q99": {
+          "empirical": 0.10380994980484987,
+          "normal": 0.08562638662409044
+        }
+      },
+      "ljung_box_sq_p": 0.0
+    }
+  },
+  "garch_fits": [
+    {
+      "series": "NASDAQ Composite",
+      "dist": "normal",
+      "alpha": 0.08596516846833492,
+      "beta": 0.9050141173210985,
+      "alpha_arch": 0.08559609579998817,
+      "beta_arch": 0.9053184058157112,
+      "nu": NaN,
+      "loglik": 14898.614536271702,
+      "loglik_arch": 14899.138383668043,
+      "persistence": 0.9909792857894334,
+      "half_life_days": 76.49240420604735,
+      "long_run_vol": 0.23515836517511937
+    },
+    {
+      "series": "NASDAQ Composite",
+      "dist": "t",
+      "alpha": 0.08506190398330034,
+      "beta": 0.9135485494901683,
+      "alpha_arch": 0.08447978916178303,
+      "beta_arch": 0.9140627405922677,
+      "nu": 8.385684466620503,
+      "loglik": 14957.906447515441,
+      "loglik_arch": 14958.67068547456,
+      "persistence": 0.9986104534734687,
+      "half_life_days": 498.48312064312944,
+      "long_run_vol": 0.44343237542569536
+    },
+    {
+      "series": "TSLA",
+      "dist": "normal",
+      "alpha": 0.037497691600457926,
+      "beta": 0.9537609341758039,
+      "alpha_arch": 0.03396147493815469,
+      "beta_arch": 0.958657480728647,
+      "nu": NaN,
+      "loglik": 5430.145609515981,
+      "loglik_arch": 5433.162002204956,
+      "persistence": 0.9912586257762618,
+      "half_life_days": 78.94790914342931,
+      "long_run_vol": 0.5873982988445507
+    },
+    {
+      "series": "TSLA",
+      "dist": "t",
+      "alpha": 0.041669835161928966,
+      "beta": 0.9542688175401499,
+      "alpha_arch": 0.03923502557644169,
+      "beta_arch": 0.9565907583689992,
+      "nu": 4.247387928690311,
+      "loglik": 5584.789113253968,
+      "loglik_arch": 5585.577691240525,
+      "persistence": 0.9959386527020789,
+      "half_life_days": 170.3224618337319,
+      "long_run_vol": 0.7469761993475236
+    }
+  ],
+  "variance_swap_1m": {
+    "calm: 2017-11-30": {
+      "fair_strike_vol": 0.1262096724698584,
+      "realised_vol_next_21d": 0.09346334673251272
+    },
+    "stress: 2008-10-10": {
+      "fair_strike_vol": 0.60312577282159,
+      "realised_vol_next_21d": 0.7588232169741844
+    },
+    "end of sample: 2018-12-31": {
+      "fair_strike_vol": 0.3527956970462683,
+      "realised_vol_next_21d": null
+    }
+  },
+  "desk_example": {
+    "long_run_vol_annual": 0.12296340919151512,
+    "expected_daily_vol_in_20d": 0.009766953057219158,
+    "expected_annual_var_in_20d": 0.02403912974952451,
+    "swap_payoff_vs_strike_0.02_on_1m": 4039.1297495245108
+  },
+  "var_backtest": [
+    {
+      "series": "NASDAQ Composite",
+      "period": "2002-12\u20132018-12",
+      "model": "Historical sim (500d)",
+      "breaches": 68,
+      "expected": 40.3,
+      "breach_rate_pct": 1.687344913151365,
+      "kupiec_p": 6.531279951538238e-05,
+      "christoffersen_p": 0.03325120255279501,
+      "conditional_coverage_p": 3.580562949723198e-05,
+      "pct_days_red_zone": 13.885215551441418,
+      "loss_to_es_on_breach": 1.0268866527160971,
+      "avg_var_pct": 3.3126164988474276
+    },
+    {
+      "series": "NASDAQ Composite",
+      "period": "2002-12\u20132018-12",
+      "model": "Normal (500d)",
+      "breaches": 100,
+      "expected": 40.3,
+      "breach_rate_pct": 2.481389578163772,
+      "kupiec_p": 1.7763568394002505e-15,
+      "christoffersen_p": 0.0001790309903133558,
+      "conditional_coverage_p": 0.0,
+      "pct_days_red_zone": 21.47580005289606,
+      "loss_to_es_on_breach": 1.2152288630090178,
+      "avg_var_pct": 2.941767255143443
+    },
+    {
+      "series": "NASDAQ Composite",
+      "period": "2002-12\u20132018-12",
+      "model": "EWMA \u03bb=0.94",
+      "breaches": 84,
+      "expected": 40.3,
+      "breach_rate_pct": 2.0843672456575684,
+      "kupiec_p": 1.5498740069119776e-09,
+      "christoffersen_p": 0.38002177065866516,
+      "conditional_coverage_p": 8.187890143673826e-09,
+      "pct_days_red_zone": 3.808516265538217,
+      "loss_to_es_on_breach": 1.1634661877858405,
+      "avg_var_pct": 2.64702171571926
+    },
+    {
+      "series": "NASDAQ Composite",
+      "period": "2002-12\u20132018-12",
+      "model": "GARCH(1,1)-t",
+      "breaches": 68,
+      "expected": 40.3,
+      "breach_rate_pct": 1.687344913151365,
+      "kupiec_p": 6.531279951538238e-05,
+      "christoffersen_p": 0.46285071072716655,
+      "conditional_coverage_p": 0.0002637517297447989,
+      "pct_days_red_zone": 0.0,
+      "loss_to_es_on_breach": 0.9886310329233737,
+      "avg_var_pct": 2.8358909714601364
+    },
+    {
+      "series": "TSLA",
+      "period": "2018-12\u20132025-12",
+      "model": "Historical sim (500d)",
+      "breaches": 24,
+      "expected": 17.7,
+      "breach_rate_pct": 1.3597733711048159,
+      "kupiec_p": 0.1497917168155617,
+      "christoffersen_p": 0.42577520687221515,
+      "conditional_coverage_p": 0.2581162533097263,
+      "pct_days_red_zone": 0.0,
+      "loss_to_es_on_breach": 1.03052218964748,
+      "avg_var_pct": 10.858006992576309
+    },
+    {
+      "series": "TSLA",
+      "period": "2018-12\u20132025-12",
+      "model": "Normal (500d)",
+      "breaches": 39,
+      "expected": 17.7,
+      "breach_rate_pct": 2.2096317280453257,
+      "kupiec_p": 1.0587662443106716e-05,
+      "christoffersen_p": 0.1899628701898156,
+      "conditional_coverage_p": 2.5929520954925955e-05,
+      "pct_days_red_zone": 1.2532981530343008,
+      "loss_to_es_on_breach": 1.2007817288724247,
+      "avg_var_pct": 9.03846968916227
+    },
+    {
+      "series": "TSLA",
+      "period": "2018-12\u20132025-12",
+      "model": "EWMA \u03bb=0.94",
+      "breaches": 33,
+      "expected": 17.7,
+      "breach_rate_pct": 1.8696883852691217,
+      "kupiec_p": 0.0010506101060154815,
+      "christoffersen_p": 0.26939533053762954,
+      "conditional_coverage_p": 0.002533885344050635,
+      "pct_days_red_zone": 0.0,
+      "loss_to_es_on_breach": 1.2410758757306226,
+      "avg_var_pct": 9.000105396014922
+    },
+    {
+      "series": "TSLA",
+      "period": "2018-12\u20132025-12",
+      "model": "GARCH(1,1)-t",
+      "breaches": 25,
+      "expected": 17.7,
+      "breach_rate_pct": 1.41643059490085,
+      "kupiec_p": 0.0979896450687826,
+      "christoffersen_p": 0.4062064841795521,
+      "conditional_coverage_p": 0.18015831646540803,
+      "pct_days_red_zone": 0.0,
+      "loss_to_es_on_breach": 0.9441268525358437,
+      "avg_var_pct": 10.467353190468524
+    }
+  ],
+  "gfc_breaches_sep08_mar09": {
+    "Historical sim (500d)": 16,
+    "Normal (500d)": 20,
+    "EWMA \u03bb=0.94": 4,
+    "GARCH(1,1)-t": 5
+  },
+  "gfc_trading_days": 146
+}
